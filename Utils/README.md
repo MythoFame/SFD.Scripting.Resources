@@ -106,7 +106,7 @@ Generic utilities for `IPlayer`, such as unsticking players from geometry, query
 
 # [ProjectileHelper](ProjectileHelper.cs)
 
-General-purpose utilities for `IProjectile`.
+General-purpose utilities for `IProjectile`. `GetPowerup` reports the active powerup of a projectile; `GetProjectilesInArea` returns the projectiles whose position falls inside a given area.
 
 # [PointShape](PointShape.cs)
 
