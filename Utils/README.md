@@ -73,6 +73,10 @@ Undocumented `Game.PlayEffect` effect names exposed as constant strings, followi
 
 Typed wrappers over `Game.PlayEffect` for effects whose extra `object[]` arguments fail silently when given the wrong type. Provides incremental overloads for `CustomFloatText`, `Steam` and `TraceSpawner` — the latter accepting either an `IObject` or a raw `UniqueID` to track — plus `BulletSlowmoTrace`, `CameraShaker` (always applied globally) and `Vector2` overloads for the direction-based effects. Also wraps the undocumented effects from `EffectNamesExtra` (`MuzzleFlash`, `OutOfAmmoRecoil`, `PickupText`, `FireNodeFlamethrowerStart` and `FireListener`).
 
+# [FuzzyMatcher](FuzzyMatcher.cs)
+
+Resolves names with fuzzy matching: exact (case-insensitive), then unique prefix, then unique substring. Returns null when nothing matches unambiguously; the `suggestions` output holds close candidates, formattable via `DidYouMean`.
+
 # [HomingProjectile](HomingProjectile.cs)
 
 Extends `CustomProjectile` with self-steering behavior. Each update it rotates its direction towards a target position — by default the closest living enemy of `Owner` — with `Homing` (0–1) controlling how aggressively it turns. Override `GetHomingTargetPosition` to implement custom targeting.

@@ -25,6 +25,7 @@ A collection of reusable helper classes for Superfighters Deluxe scripting — r
 - `CustomProjectile`
 - `EffectNamesExtra`
 - `EffectsWrapper`
+- `FuzzyMatcher`
 - `HomingProjectile`
 - `ImageHelper`
 - `NodeProjectile`
