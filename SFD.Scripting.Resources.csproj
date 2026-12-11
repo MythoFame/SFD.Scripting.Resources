@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <RequiredGameSdkVersion>1.0.0+1c75ae9d6d98d25c4b34afe528ecdab7ddc71be9</RequiredGameSdkVersion>
+        <RequiredGameSdkVersion>1.0.0+62480a49df7f94ebfbd852274f9b7e15b8e87ec8</RequiredGameSdkVersion>
         <TargetFramework>net8.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
 
