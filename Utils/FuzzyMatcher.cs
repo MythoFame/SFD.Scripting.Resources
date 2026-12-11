@@ -7,9 +7,7 @@ public partial class GameScript : GameScriptInterfaceExtended
     /// <summary>
     /// Resolves names with fuzzy matching: exact (case-insensitive), then unique
     /// prefix, then unique substring. Returns null when nothing matches
-    /// unambiguously; suggestions holds close candidates then. Follows the
-    /// CommandsPlusPlus helper pattern (exact parse first, so every previously
-    /// accepted input keeps working).
+    /// unambiguously; suggestions holds close candidates then.
     /// </summary>
     public static class FuzzyMatcher
     {
