@@ -103,6 +103,20 @@ public partial class GameScript : GameScriptInterfaceExtended
             otherTeam == PlayerTeam.Independent || team != otherTeam;
 
         /// <summary>
+        /// Determines whether a player is a lobby bot. This checks the owning
+        /// user's bot flag, as <see cref="IPlayer.IsBot"/> and
+        /// <see cref="IPlayer.IsUser"/> are not reliable for this case.
+        /// </summary>
+        /// <param name="player">The player to check.</param>
+        /// <returns>Whether the player is owned by a bot user.</returns>
+        public static bool IsLobbyBot(IPlayer player)
+        {
+            IUser user = player?.GetUser();
+
+            return user != null && user.IsBot;
+        }
+
+        /// <summary>
         /// Gets the current sound effect that should be run for a projectile hit effect given the hit effect type.
         /// </summary>
         public static string GetHitEffectProjSoundEffect(IPlayer player) => GetHitEffectProjSoundEffect(player.GetHitEffect());
