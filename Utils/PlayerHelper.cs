@@ -85,8 +85,9 @@ public partial class GameScript : GameScriptInterfaceExtended
         /// </summary>
         /// <param name="player">The player to give the weapon to.</param>
         /// <param name="weaponItem">The weapon to give.</param>
+        /// <param name="notification">Whether to show the pickup notification.</param>
         /// <returns>Whether the weapon was given.</returns>
-        public static bool TryGiveWeaponItem(IPlayer player, WeaponItem weaponItem)
+        public static bool TryGiveWeaponItem(IPlayer player, WeaponItem weaponItem, bool notification = true)
         {
             if (player == null)
                 return false;
@@ -106,7 +107,7 @@ public partial class GameScript : GameScriptInterfaceExtended
                 case WeaponItemType.Thrown when player.CurrentThrownItem.WeaponItem == WeaponItem.NONE:
                 case WeaponItemType.Powerup when player.CurrentPowerupItem.WeaponItem == WeaponItem.NONE:
                 case WeaponItemType.InstantPickup:
-                    player.GiveWeaponItem(weaponItem);
+                    player.GiveWeaponItem(weaponItem, notification);
                     return true;
                 default:
                     return false;
