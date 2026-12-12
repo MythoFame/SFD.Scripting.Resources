@@ -79,6 +79,41 @@ public partial class GameScript : GameScriptInterfaceExtended
           player.CurrentSecondaryWeapon.WeaponItem != WeaponItem.NONE;
 
         /// <summary>
+        /// Gives a weapon to a player only when its weapon slot is empty, using a
+        /// transiently spawned probe to determine the weapon's <see cref="WeaponItemType"/>.
+        /// Instant pickups always apply, as they take no slot.
+        /// </summary>
+        /// <param name="player">The player to give the weapon to.</param>
+        /// <param name="weaponItem">The weapon to give.</param>
+        /// <returns>Whether the weapon was given.</returns>
+        public static bool TryGiveWeaponItem(IPlayer player, WeaponItem weaponItem)
+        {
+            if (player == null)
+                return false;
+
+            IObjectWeaponItem probe = Game.SpawnWeaponItem(weaponItem,
+                Vector2.Zero, false, float.Epsilon);
+
+            WeaponItemType weaponItemType = probe.WeaponItemType;
+
+            probe?.Remove();
+
+            switch (weaponItemType)
+            {
+                case WeaponItemType.Melee when player.CurrentMeleeWeapon.WeaponItem == WeaponItem.NONE:
+                case WeaponItemType.Handgun when player.CurrentSecondaryWeapon.WeaponItem == WeaponItem.NONE:
+                case WeaponItemType.Rifle when player.CurrentPrimaryWeapon.WeaponItem == WeaponItem.NONE:
+                case WeaponItemType.Thrown when player.CurrentThrownItem.WeaponItem == WeaponItem.NONE:
+                case WeaponItemType.Powerup when player.CurrentPowerupItem.WeaponItem == WeaponItem.NONE:
+                case WeaponItemType.InstantPickup:
+                    player.GiveWeaponItem(weaponItem);
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        /// <summary>
         /// Determines whether two players are enemies based on their teams. Players on
         /// <see cref="PlayerTeam.Independent"/> are enemies of everyone; otherwise, two
         /// players are enemies unless they belong to the same team.
