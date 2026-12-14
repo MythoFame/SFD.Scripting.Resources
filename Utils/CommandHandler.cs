@@ -67,8 +67,9 @@ public partial class GameScript : GameScriptInterfaceExtended
         /// Invoked for every user message. When the message is a command, locates the
         /// matching <see cref="Command"/> in <see cref="ActiveCommands"/>, enforces its
         /// <see cref="Command.Permission"/> permissions, and fires its callback.
+        /// Public so commands can re-enter the normal pipeline with constructed arguments.
         /// </summary>
-        private static void OnUserMessage(UserMessageCallbackArgs args)
+        public static void Dispatch(UserMessageCallbackArgs args)
         {
             if (!args.IsCommand) return;
 
@@ -95,7 +96,7 @@ public partial class GameScript : GameScriptInterfaceExtended
         {
             if (_callback != null) return;
 
-            _callback = Game.Events.StartUserMessageCallback(OnUserMessage);
+            _callback = Game.Events.StartUserMessageCallback(Dispatch);
             Game.WriteToConsoleF("CommandHandler initialized.");
         }
 

@@ -4,7 +4,7 @@ Extends `CustomProjectile` with bouncing behavior on non-destructable surfaces. 
 
 # [CommandHandler](CommandHandler.cs)
 
-A registry and dispatcher for chat commands. Add `Command` instances to `ActiveCommands` and the handler automatically subscribes to user message events. The subscription is torn down when the last command is removed. Commands are matched case-insensitively, and `ModeratorOnly`/`HostOnly` commands are gated behind a permission check. Provides a `DisplayHelp` helper that lists all commands a user is allowed to run.
+A registry and dispatcher for chat commands. Add `Command` instances to `ActiveCommands` and the handler automatically subscribes to user message events. The subscription is torn down when the last command is removed. Commands are matched case-insensitively, and commands are gated behind a `Permission` check (`All`, `ModeratorOnly` or `HostOnly`). Provides a `DisplayHelp` helper that lists all commands a user is allowed to run, and a public `Dispatch` method so commands can re-enter the normal pipeline with constructed arguments.
 
 Example usage:
 
@@ -19,13 +19,13 @@ public static void OnStartup()
     // Moderator command
     CommandHandler.ActiveCommands.Add(new("MOD", Test) {
         Description = "- This is a moderator only command!",
-        ModeratorOnly = true
+        Permission = CommandHandler.Permission.ModeratorOnly
     });
 
     // Host command
     CommandHandler.ActiveCommands.Add(new("HOST", Test) {
         Description = "- This is a host only command!",
-        HostOnly = true
+        Permission = CommandHandler.Permission.HostOnly
     });
 
     // Automatic help command
